@@ -206,6 +206,172 @@ void test001()
         cout << endl;
     }
 }
+//容器嵌套容器
+
+
+
+
+
+
+
+
+
+
+
+
+///3.1 string容器
+
+
+
+
+//string 和char*的区别
+//char*是一个指针 
+//string是一个类  类内封装了char*  管理这个字符串，是一个char*型的容器
+
+
+//特点：
+//1 string类内部封装了很多成员方法
+//例如  find copy delete replace insert
+
+
+
+//3.1.2 string 构造函数
+
+//string();                      //创建一个空的字符串 例如: string str;
+//string(const char* s);         //使用字符串s初始化
+//string(const string& str);     //使用一个string对象初始化另一个string对象
+//string(int n, char c);         //使用n个字符c初始化
+
+// string构造
+void test5()
+{
+    string s1;   //创建空字符串， 调用无参构造函数
+    cout << "str1= " << s1 << endl;
+
+    const char* str = "hello world";
+    string s2(str);  //把c_string 转换成了string
+
+    cout << "str = " << s2 << endl;
+
+    string s3 (s2);  //调用拷贝构造函数
+    cout << "str3= " << s3 << endl;
+
+    string s4(10, 'a');
+    cout << "str4= " << s4 << endl;
+}
+                                               //string构造函数
+
+
+//string 赋值操作
+
+//string& operator=(const char* s); //char*类型字符串 赋值给当前的字符串
+//string& operator=(const string &s); //把字符串s赋给当前的字符串
+//string& operator=(char c); //字符赋值给当前的字符串
+//string& assign(const char *s); //把字符串s赋给当前的字符串
+//string& assign(const char *s, int n); //把字符串s的前n个字符赋给当前的字符串
+//string& assign(const string &s); //把字符串s赋给当前字符串
+//string& assign(int n, char c); //用n个字符c赋给当前字符串
+
+void test233()
+{
+    string str1;
+    str1 = "hello world";
+    cout << "str1= " << str1 << endl;
+
+    string str2;
+    str2 = str1;
+    cout << "str2= " << str2 << endl;
+
+    string str3;
+    str3 = 'a';
+    cout << "str3= " << str3 << endl;
+    
+    string str4;
+    str4.assign("hello c++");
+    cout << "str4= " << str4 << endl;
+
+    string str5;
+    str5.assign("hello c++",5);
+    cout << "str5 = " << str5 << endl;
+
+    string str6;
+    str6.assign(str5);
+    cout << "str6 = " << str6 << endl;
+
+    string str7;
+    str7.assign(5, 'x');
+    cout << "str7 = " << str7 << endl;
+}
+
+//字符串拼接
+
+void test0010()
+{
+    string str1 = "我";
+    str1 += "爱玩游戏";
+    cout << "str1= " << str1 << endl;
+    
+    str1 += ':';
+    cout << "str1 = " << str1 << endl;
+
+
+    string str2 = "CS LOL";
+    str1 += str2;
+
+    cout << "str1=" << str1 << endl;
+
+    string str3 = "I";
+    str3.append("love");
+    str3.append("game abcde", 4);
+    str3.append(str2, 4, 3);
+
+    cout << "str3 = " << str3 << endl;
+
+}
+
+//string 查找和替换
+/* 
+int find(const string& str, int pos = 0) const; //查找str第一次出现位置,从pos开始查找
+int find(const char* s, int pos = 0) const; //查找s第一次出现位置,从pos开始查找
+int find(const char* s, int pos, int n) const; //从pos位置查找s的前n个字符第一次位置
+int find(const char c, int pos = 0) const; //查找字符c第一次出现位置
+int rfind(const string& str, int pos = npos) const; //查找str最后一次位置,从pos开始查找
+int rfind(const char* s, int pos = npos) const; //查找s最后一次出现位置,从pos开始查找
+int rfind(const char* s, int pos, int n) const; //从pos查找s的前n个字符最后一次位置
+int rfind(const char c, int pos = 0) const; //查找字符c最后一次出现位置
+string& replace(int pos, int n, const string& str); //替换从pos开始n个字符为字符串str
+string& replace(int pos, int n,const char* s); //替换从pos开始的n个字符为字符串s
+ */
+
+//查找和替换
+
+void test0000()
+{
+    //查找
+    string str1 = "asdkjskdjf";
+    int pos = str1.find("dk");
+    if(pos == -1)
+    {
+        cout <<" 找不到 " << endl;
+    }
+    else
+    {
+        cout << "pos = " << pos << endl;
+    }
+
+    pos = str1.rfind("dk");
+
+    cout << "pos = " << pos << endl;
+}
+
+
+
+
+
+
+
+
+
 
 
 
@@ -225,7 +391,14 @@ void test001()
 
     //test2();
     //test11();
-    test001();
+    //test001();
+
+    //test5();
+    //test233();
+
+    //test0010();
+
+    test0000();
 
 
     system("pause");
