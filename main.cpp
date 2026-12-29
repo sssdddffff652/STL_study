@@ -365,13 +365,121 @@ void test0000()
 }
 
 
+void test9()
+{
+    //替换
+    string str1 = "abcdefgh";
+    str1.replace(1,3,"11111");
+
+    cout << "str1= " << str1 << endl;
+}
+
+//find 是从左往右  rfind是从右往左
+
+//找到了就返回第一个字符的位置  找不到就返回-1
+
+
+
+
+//string字符串比较
+
+//比较是按字符串的ascii码比较的
+//  == 就返回 0
+//  .> 返回 1
+//  <  返回 -1
+
+
+void test4()
+{
+    string s1 = "hello";
+    string s2 = "aello";
+
+    int ret = s1.compare(s2);
+
+    if(ret == 0)
+    {
+        cout << "s1 = s2" << endl;
+    }
+    else if(ret > 0)
+    {
+        cout << "s1 > s2" << endl;
+    }
+    else
+    {
+        cout << "s1 < s2" << endl;
+    }
+}
 
 
 
 
 
+//string 字符存取
+
+void test232()
+{
+    string str = "hello world";
+    for(int i = 0; i < str.size(); i++)
+    {
+        cout << str[i] << " ";
+    }
+
+    cout << endl;
+
+    for (int i = 0; i < str.size(); i++)
+    {
+        cout << str.at(i) << " ";
+    }
+
+    cout << endl;
 
 
+    //字符修改
+
+    str[0] = 'x';
+    str.at(1) = 'x';
+    cout << str << endl;
+    
+}
+
+//字符串中单个字符存取的方式只有两种  利用[] 或 at
+
+
+//string 插入和删除
+
+
+//字符串插入和删除
+
+void teestt()
+{
+    string str = "hello";
+    str.insert(1 , "5455");
+    cout << str << endl;
+
+    str.erase(1,3);  //从1号位置开始删除三个字符
+
+    cout << str << endl;
+}
+
+//插入和删除的起始下标都是从0开始的
+
+
+
+//string子串
+
+//从字符串中获取想要的子串
+
+void teees()
+{
+    string str = "abcdefghigk";
+    string substr = str.substr(1,3);
+    cout << "substr = " << substr << endl;
+    
+    string email = "hello@sina.com";
+    int pos = email.find("@");
+    string  username = email.substr(0,pos);
+    cout << "username:" << username << endl;
+}
 
 
 
@@ -398,7 +506,18 @@ void test0000()
 
     //test0010();
 
-    test0000();
+    //test0000();
+    //test9();
+
+
+
+    //test4();
+
+
+    //test232();
+
+    teestt();
+    teees();
 
 
     system("pause");
