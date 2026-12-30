@@ -483,6 +483,259 @@ void teees()
 
 
 
+//vector 基本概念
+
+//vector 数据结构和数组非常相似， 也称为单端数组
+
+//vector 与普通数组的区别：
+// 不同之处在于数组是静态空间， 而vector 可以动态扩展
+
+//动态扩展：
+// 并不是在原空间之后续接新空间，而是找更大的内存空间， 然后将原数据拷贝新空间， 释放原空间
+
+
+
+//vector 构造函数
+
+void printvector(vector<int>& v)
+{
+    for(vector<int>::iterator it = v.begin(); it != v.end(); it++)
+    {
+        cout << *it << " ";
+    }
+    cout << endl;
+}
+
+
+void testtt()
+{
+    vector<int> v1;  //无参构造
+    for(int i = 0; i < 10; i++)
+    {
+        v1.push_back(i);
+    }
+    printvector(v1);
+
+    vector<int> v2(v1.begin(), v1.end());
+    printvector(v2);
+
+    vector<int> v3(10,100);
+    printvector(v3);
+
+    vector<int> v4(v3);
+    printvector(v4);
+}
+
+
+
+//vector 赋值操作
+
+
+
+void ttes()
+{
+    vector<int> v1; //无参构造
+    for (int i = 0; i < 10; i++)
+    {
+        v1.push_back(i);
+    }
+    printvector(v1);
+
+    vector<int> v2;
+    v2 = v1;
+    printvector(v2);
+
+    vector<int> v3;
+    v3.assign(v1.begin(),v1.end());
+    printvector(v3);
+
+    vector<int>v4;
+    v4.assign(10, 100);
+    printvector(v4);
+}
+
+
+
+//vector 容量和大小
+//对vector容器的容量和大小操作
+
+
+void tttt()
+{
+    vector<int> v1;
+    for (int i = 0; i < 10; i++)
+    {
+        v1.push_back(i);
+    }
+    printvector(v1);
+
+    if(v1.empty())
+    {
+        cout << "v1为空" << endl;
+    }
+    else
+    {
+        cout << "v1不为空" << endl;
+        cout << "v1的容量为:" << v1.capacity() << endl;
+        cout << "v1的大小为:" << v1.size() << endl;
+    }
+
+    v1.resize(15,10);
+    printvector(v1);
+
+    v1.resize(5);
+    printvector(v1);
+}
+
+
+
+//vector 插入和删除
+
+void tessss()
+{
+    vector <int> v1;
+    //尾插
+    v1.push_back(10);
+    v1.push_back(20);
+    v1.push_back(30);
+    v1.push_back(40);
+    v1.push_back(50);
+    printvector(v1);
+    
+    //尾删
+    v1.pop_back();
+    printvector(v1);
+
+    //插入
+    v1.insert(v1.end(),1000);
+    printvector(v1);
+
+    v1.insert(v1.begin(),2,1000);
+    printvector(v1);
+
+
+    //删除
+    v1.erase(v1.begin());
+    printvector(v1);
+
+    //清空
+    v1.erase(v1.begin(), v1.end());
+    v1.clear();
+    printvector(v1);
+
+}
+
+
+
+//vector 数据存取
+
+void tttrs()
+{
+    vector <int> v1;
+    for(int i = 0; i < 10; i++)
+    {
+        v1.push_back(i);
+    } 
+    for (int i = 0; i < v1.size(); i++)
+    {
+        cout << v1[i] << " ";
+    }
+    cout << endl;
+
+    for (int i = 0; i < v1.size(); i++)
+    {
+        cout << v1.at(i) << " ";
+    }
+
+    cout << endl;
+
+
+    cout << "v1的第一个元素为: " << v1.front() << endl;
+    cout << "v1的最后一个元素为:" << v1.back() << endl;
+    
+}
+
+//除了用迭代器获取vector容器中的元素，【】和at 也可以获得
+//front返回容器种的第一个元素
+//back返回容器中的最后一个元素
+
+
+
+void tttts()
+{ 
+    vector<int> v1;
+    for (int i = 0; i < 10; i++)
+    {
+        v1.push_back(i);
+    }
+    printvector(v1);
+
+    vector<int> v2;
+    for(int i = 10; i > 0; i--)
+    {
+        v2.push_back(i);
+    }
+    printvector(v2);
+
+    //互换容器
+    cout << "互换后" << endl;
+    v1.swap(v2);
+    printvector(v1);
+    printvector(v2);
+    
+}
+
+void sb()
+{
+    vector <int> v;
+    for(int i = 0; i < 100000; i++)
+    {
+        v.push_back(i);
+    }
+
+    cout << "v的容量为:" << v.capacity() << endl;
+    cout << "v的大小:" << v.size() << endl;
+
+    v.resize(3);
+    cout << "v的容量为:" << v.capacity() << endl;
+    cout << "v的大小:" << v.size() << endl;
+
+    vector <int> (v).swap(v); //匿名对象
+    cout << "v的容量为：" << v.capacity() << endl;
+    cout << "v的大小为：" << v.size() << endl;
+
+}
+
+///vector 预留空间
+//减少vector在动态扩展容量时的扩展次数
+
+
+void teesese()
+{
+    vector <int> v;
+    v.reserve(100000);
+
+    int num = 0;
+    int *p = NULL;
+    for(int i = 0; i < 100000; i++)
+    {
+        v.push_back(i);
+        if(p != &v[0])
+        {
+            p = &v[0];
+            num++;
+        }
+    }
+
+    cout << "num: " << num << endl;
+}
+
+
+
+
+
+
+
 
 
  int main()
@@ -516,8 +769,20 @@ void teees()
 
     //test232();
 
-    teestt();
-    teees();
+    //teestt();
+    //teees();
+
+    //testtt();
+    //ttes();
+    //tttt();
+    //tessss();
+
+    //tttrs();
+    //tttts();
+    //sb();
+
+
+    teesese();
 
 
     system("pause");
